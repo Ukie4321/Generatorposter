@@ -1,179 +1,59 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MRZYBTV – HTML Generator</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MRZYBTV – HTML Generator Stabil</title>
 <style>
-body{
-  background:#080808;
-  color:#fff;
-  font-family:Arial, sans-serif;
-  padding:20px;
-}
-.container{
-  max-width:600px;
-  margin:auto;
-}
-input,textarea{
-  width:100%;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  border:none;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin-top:20px;
-  font-size:17px;
-  border:none;
-  border-radius:10px;
-  background:#ff005d;
-  color:#fff;
-  cursor:pointer;
-  font-weight:bold;
-}
-button:hover{
-  background:#ff2a7c;
-}
-textarea{
-  height:350px;
-  background:#111;
-  color:#0f0;
-  font-size:12px;
-  white-space:pre;
-}
-h2{margin-top:30px;}
+body{background:#080808;color:#fff;font-family:Arial;padding:20px;}
+.container{max-width:600px;margin:auto;}
+input,textarea{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:none;}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;border:none;border-radius:10px;background:#ff005d;color:#fff;font-weight:bold;cursor:pointer;}
+textarea{height:350px;background:#111;color:#0f0;font-size:12px;white-space:pre;}
 </style>
 </head>
 <body>
-
 <div class="container">
-  <h1>MRZYBTV – HTML Generator</h1>
-  <p>Masukkan URL Poster dan Link Google Drive player.</p>
+<h1>MRZYBTV – HTML Generator Stabil</h1>
 
-  <label>Poster URL</label>
-  <input id="poster" type="text" placeholder="https://example.com/poster.jpg">
+<label>Poster URL</label>
+<input id="poster" type="text">
 
-  <label>Google Drive Preview URL</label>
-  <input id="drive" type="text" placeholder="https://drive.google.com/file/d/.../preview">
+<label>Google Drive Preview URL</label>
+<input id="drive" type="text">
 
-  <button onclick="generate()">GENERATE HTML</button>
+<button onclick="generate()">GENERATE HTML</button>
 
-  <h2>Output HTML</h2>
-  <textarea id="output"></textarea>
+<h2>Output HTML</h2>
+<textarea id="output"></textarea>
 </div>
 
 <script>
 function generate(){
+  var poster = document.getElementById("poster").value;
+  var drive = document.getElementById("drive").value;
 
-  let poster = document.getElementById("poster").value;
-  let drive = document.getElementById("drive").value;
-
-  let html = `<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>MRZYBTV — Auto Generated</title>
-<style>
-  :root{--yellow:#ffd54a;--bg:#060606}
-  html,body{height:100%;margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#fff}
-  .page{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{width:360px;max-width:92vw;position:relative}
-  .poster{display:block;width:100%;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-
-  .mrzyb-box{
-    position:absolute;left:60%;top:70%;transform:translate(-50%,-50%);
-    width:155px;height:115px;border-radius:12px;background:rgba(0,0,0,.55);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    border:2px solid #00eaff;
-    box-shadow:0 0 6px #00eaff,0 0 12px #ff00dd,0 0 20px #00eaff,inset 0 0 6px #00eaff;
-    animation:neonBox 2.8s infinite ease-in-out;
-  }
-
-  @keyframes neonBox{
-    0%{border-color:#00eaff;box-shadow:0 0 6px #00eaff,0 0 12px #ff00dd,0 0 20px #00eaff,inset 0 0 6px #00eaff;}
-    50%{border-color:#ff00dd;box-shadow:0 0 10px #ff00dd,0 0 18px #00eaff,0 0 28px #ff00dd,inset 0 0 9px #ff00dd;}
-    100%{border-color:#00eaff;box-shadow:0 0 6px #00eaff,0 0 12px #ff00dd,0 0 20px #00eaff,inset 0 0 6px #00eaff;}
-  }
-
-  .mrzyb-box .play{
-    display:flex;align-items:center;justify-content:center;
-    width:58px;height:58px;border-radius:50%;
-    background:radial-gradient(circle,#ff0037,#ff00ff,#00ccff);
-    box-shadow:0 0 6px #ff00aa,0 0 10px #00ccff,0 0 14px #ff0037;
-  }
-
-  .mrzyb-box .play svg{width:28px;height:28px}
-  .mrzyb-box .play svg path{fill:#fff}
-
-  .overlay{
-    position:fixed;inset:0;display:none;
-    align-items:center;justify-content:center;
-    background:rgba(0,0,0,.85);z-index:9999;padding:24px;
-  }
-  .overlay.show{display:flex}
-
-  .player-wrap{
-    width:min(1100px,98vw);height:min(620px,86vh);
-    background:#000;border-radius:10px;overflow:hidden;position:relative;
-    box-shadow:0 30px 80px rgba(0,0,0,.7);
-  }
-
-  .player-wrap iframe{width:100%;height:100%;border:0}
-
-  .close-btn{
-    position:absolute;right:10px;top:10px;background:rgba(0,0,0,.45);
-    border:2px solid rgba(255,255,255,.12);color:#fff;padding:8px 10px;
-    border-radius:8px;cursor:pointer;font-weight:700;backdrop-filter:blur(4px);
-  }
-</style>
-</head>
-<body>
-
-<div class="page">
-  <div class="card">
-    <img class="poster" src="${poster}" alt="Poster">
-    <div class="mrzyb-box" id="playBox">
-      <div class="play">
-        <svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20V4Z"></path></svg>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="overlay">
-  <div class="player-wrap">
-    <iframe id="driveFrame" src="${drive}" allowfullscreen></iframe>
-    <button class="close-btn" id="closeBtn">✕</button>
-  </div>
-</div>
-
-<script>
-const playBox=document.getElementById('playBox');
-const overlay=document.getElementById('overlay');
-const closeBtn=document.getElementById('closeBtn');
-const frame=document.getElementById('driveFrame');
-
-playBox.onclick=()=>overlay.classList.add('show');
-closeBtn.onclick=()=>closePlayer();
-overlay.onclick=e=>{if(e.target===overlay)closePlayer();};
-
-function closePlayer(){
-  overlay.classList.remove('show');
-  const src=frame.src; frame.src='';
-  setTimeout(()=>frame.src=src,300);
-}
-</script>
-
-</body>
-</html>`;
+  var html =
+'<!doctype html>\n'+
+'<html lang="id">\n'+
+'<head>\n'+
+'<meta charset="utf-8" />\n'+
+'<meta name="viewport" content="width=device-width,initial-scale=1" />\n'+
+'<title>MRZYBTV — Auto Generated</title>\n'+
+'<style>body{background:#060606;color:#fff;font-family:Arial;} .page{display:flex;justify-content:center;padding:20px;} .card{width:360px;position:relative;} .poster{width:100%;border-radius:12px;} .mrzyb-box{position:absolute;left:72%;top:76%;transform:translate(-50%,-50%);width:175px;height:100px;border-radius:12px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #00eaff;animation:neon 3s infinite;} @keyframes neon{0%{box-shadow:0 0 6px #00eaff;}50%{box-shadow:0 0 18px #ff00dd;}100%{box-shadow:0 0 6px #00eaff;}} .play{width:58px;height:58px;border-radius:50%;background:#ff0066;display:flex;align-items:center;justify-content:center;} .overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;} .overlay.show{display:flex;} .player-wrap{width:90%;max-width:1000px;height:80vh;background:#000;border-radius:10px;overflow:hidden;} iframe{width:100%;height:100%;border:0;} .close-btn{position:absolute;top:10px;right:10px;color:#fff;background:#000;padding:8px;border-radius:5px;}</style>\n'+
+'</head>\n<body>\n'+
+'<div class="page"><div class="card">\n'+
+'<img class="poster" src="'+poster+'">\n'+
+'<div class="mrzyb-box" id="playBox"><div class="play">▶</div></div>\n'+
+'</div></div>\n'+
+'<div class="overlay" id="overlay"><div class="player-wrap">\n'+
+'<iframe src="'+drive+'" allowfullscreen></iframe>\n'+
+'<button class="close-btn" id="closeBtn">X</button></div></div>\n'+
+'<script>var p=document.getElementById("playBox"),o=document.getElementById("overlay"),c=document.getElementById("closeBtn");p.onclick=function(){o.classList.add("show")};c.onclick=function(){o.classList.remove("show")};<'+'/script>\n'+
+'</body></html>';
 
   document.getElementById("output").value = html;
 }
 </script>
-
 </body>
 </html>
